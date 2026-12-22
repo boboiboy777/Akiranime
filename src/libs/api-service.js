@@ -1,9 +1,13 @@
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.jikan.moe/v4"
 
 export const getAnimeResponse = async (resource, query) => {
-    const response = await fetch(`${BASE_URL}/${resource}${query ? `?${query}` : ""}`)
-    const anime = await response.json()
-    return anime
+    try {
+        const response = await fetch(`${BASE_URL}/${resource}${query ? `?${query}` : ""}`, { cache: "no-store" })
+        if (!response.ok) return { data: [] }
+        return await response.json()
+    } catch {
+        return { data: [] }
+    }
 }
 
 export const getAnimeNestedResponse = async (resource, queryOrProperty) => {

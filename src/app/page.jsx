@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic"
+
 import Header from "@/components/AnimeList/Header";
 import AnimeList from "@/components/AnimeList";
 import Head from "@/components/AnimeList/Head";
