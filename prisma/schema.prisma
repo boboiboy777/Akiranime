@@ -1,31 +1,38 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "mysql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+model User {
+  id         Int      @id @default(autoincrement())
+  name       String
+  email      String   @unique
+  password   String
+  image      String?
+  created_at DateTime @default(now())
 }
 
 model Collection {
-  id              Int @id @default(autoincrement())
-  anime_mal_id    String
-  user_email      String
-  anime_image     String?
-  anime_title     String?
+  id           Int     @id @default(autoincrement())
+  anime_mal_id String
+  user_email   String
+  anime_image  String?
+  anime_title  String?
 
   @@unique([anime_mal_id, user_email])
 }
 
 model Comment {
-   id              Int @id @default(autoincrement())
-  anime_mal_id    String
-  user_email      String
-  comment         String
-  username        String
-  anime_title     String?
-  user_image      String
+  id           Int     @id @default(autoincrement())
+  anime_mal_id String
+  user_email   String
+  comment      String
+  username     String
+  anime_title  String?
+  user_image   String?
 }
