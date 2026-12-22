@@ -12,11 +12,11 @@ import Footer from "@/components/Dashboard/Footer";
 
 
 const page = async() => {
-  const topAnime = await getAnimeResponse("top/anime", "limit=5");
-
-  const nime = await getAnimeResponse("seasons/now", "limit=5");
-
-  const anime = await getAnimeResponse("seasons/upcoming", "limit=5");
+  const [topAnime, nime, anime] = await Promise.all([
+    getAnimeResponse("top/anime", "limit=5"),
+    getAnimeResponse("seasons/now", "limit=5"),
+    getAnimeResponse("seasons/upcoming", "limit=5"),
+  ]);
 
   // let rekom = await getAnimeNestedResponse("recommendations/anime", "entry");
   // rekom = reproduce(rekom, 4);
